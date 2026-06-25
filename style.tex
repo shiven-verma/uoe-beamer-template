@@ -1,0 +1,297 @@
+%% ═══════════════════════════════════════════════════════════════════════════
+%%  University of Exeter — Minimalist Beamer Template
+%%
+%%  Colours : brand.exeter.ac.uk  (verified June 2026)
+%%  Font    : Helvetica (helvet) by default — pdfLaTeX-safe, Overleaf-ready.
+%%            See §FONTS below to switch to official Outfit typeface (XeLaTeX).
+%%
+%%  Overleaf : Works out-of-the-box with pdfLaTeX (default compiler).
+%%             For Outfit font → Menu → Compiler → XeLaTeX + follow §FONTS.
+%%
+%%  Aspect  : 16:9  (change '169' to '43' for 4:3)
+%% ═══════════════════════════════════════════════════════════════════════════
+
+%% ── Core packages ───────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+%% ─────────────────────────────────────────────────────────────────────────────
+%%  §FONTS
+%%
+%%  DEFAULT (pdfLaTeX) — Helvetica, a clean geometric sans-serif.
+%%  No uploads required; works immediately.
+%%
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.93]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+%%
+%%  OFFICIAL (XeLaTeX) — Outfit, the University of Exeter typeface.
+%%  Steps:
+%%    1.  Menu → Compiler → XeLaTeX  in Overleaf.
+%%    2.  Download Outfit from  https://fonts.google.com/specimen/Outfit
+%%    3.  Upload Outfit-Regular.ttf, Outfit-Bold.ttf, Outfit-Light.ttf
+%%        to your project root.
+%%    4.  Comment out the three pdfLaTeX font lines above.
+%%    5.  Uncomment the block below.
+%%
+%  \usepackage{fontspec}
+%  \setmainfont{Outfit}[
+%      UprightFont = Outfit-Regular.ttf,
+%      BoldFont    = Outfit-Bold.ttf,
+%      ItalicFont  = Outfit-Light.ttf ]
+%  \setsansfont{Outfit}[
+%      UprightFont = Outfit-Regular.ttf,
+%      BoldFont    = Outfit-Bold.ttf,
+%      ItalicFont  = Outfit-Light.ttf ]
+%  \renewcommand{\familydefault}{\sfdefault}
+%% ─────────────────────────────────────────────────────────────────────────────
+
+%% ── University of Exeter official colour palette ────────────────────────────
+%%    Source: brandfetch.com/exeter.ac.uk  &  brand.exeter.ac.uk
+\definecolor{UoENight}    {HTML}{022020}   % Exeter Night Green
+\definecolor{UoEDark}     {HTML}{003C3C}   % Exeter Dark Green      ← primary
+\definecolor{UoEDeep}     {HTML}{007D69}   % Exeter Deep Green
+\definecolor{UoERich}     {HTML}{00A87E}   % Exeter Rich Green
+\definecolor{UoEBright}   {HTML}{00C896}   % Exeter Bright Green
+\definecolor{UoEHighlight}{HTML}{00DCA5}   % Exeter Highlight Green
+\definecolor{UoEGrey}     {HTML}{888B8D}   % Stone Grey
+\definecolor{UoEText}     {HTML}{1A1A1A}   % Near-black body text
+
+%% ── Strip all default Beamer chrome ─────────────────────────────────────────
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+%% ── Colour assignments ───────────────────────────────────────────────────────
+\setbeamercolor{normal text}          {fg=UoEText, bg=white}
+\setbeamercolor{structure}            {fg=UoEDark}
+\setbeamercolor{frametitle}           {fg=white,   bg=UoEDark}
+\setbeamercolor{block title}          {fg=white,   bg=UoEDeep}
+\setbeamercolor{block body}           {fg=UoEText, bg=UoEDeep!8!white}
+\setbeamercolor{block title alerted}  {fg=white,   bg=UoENight}
+\setbeamercolor{block body alerted}   {fg=UoEText, bg=UoENight!10!white}
+\setbeamercolor{block title example}  {fg=white,   bg=UoERich}
+\setbeamercolor{block body example}   {fg=UoEText, bg=UoERich!10!white}
+\setbeamercolor{itemize item}         {fg=UoEDeep}
+\setbeamercolor{itemize subitem}      {fg=UoERich}
+\setbeamercolor{itemize subsubitem}   {fg=UoEBright}
+\setbeamercolor{enumerate item}       {fg=UoEDeep}
+\setbeamercolor{section in toc}       {fg=UoEDark}
+\setbeamercolor{subsection in toc}    {fg=UoEDeep}
+\setbeamercolor{caption name}         {fg=UoEDeep}
+
+%% ── Font sizes ───────────────────────────────────────────────────────────────
+\setbeamerfont{title}      {size=\LARGE, series=\bfseries}
+\setbeamerfont{subtitle}   {size=\large, series=\mdseries}
+\setbeamerfont{author}     {size=\small,  series=\mdseries}
+\setbeamerfont{date}       {size=\footnotesize}
+\setbeamerfont{institute}  {size=\footnotesize}
+\setbeamerfont{frametitle} {size=\small,  series=\bfseries}
+\setbeamerfont{block title}{size=\small,  series=\bfseries}
+
+%% ── Bullet shapes ────────────────────────────────────────────────────────────
+\setbeamertemplate{itemize item}      {\small\raisebox{0.1ex}{\textbullet}}
+\setbeamertemplate{itemize subitem}   {\small\textendash}
+\setbeamertemplate{itemize subsubitem}{\tiny\textbullet}
+
+%% ── Logo placeholder commands ────────────────────────────────────────────────
+%%  Once you have the official logo files (available for staff/students at
+%%  exeter.assetbank-server.com), replace the placeholder nodes with:
+%%
+    \newcommand{\UoELogoWhite}{
+        \includegraphics[height=0.85cm]{Logo/uoe-logo.eps}}
+
+    \newcommand{\UoELogoDark}{
+        \includegraphics[height=0.65cm]{Logo/UOE-green.eps}}
+
+    \newcommand{\UoELogoSmall}{
+        \includegraphics[height=0.45cm]{Logo/UOE-green.eps}}
+
+%% ── Sponsor logo command (override in main.tex) ─────────────────────────────
+\newcommand{\SponsorLogo}{%
+  \begin{tikzpicture}[baseline=-0.5ex, inner sep=0pt]
+    \node[draw=UoEBright, line width=0.5pt, dashed, rounded corners=2pt,
+          align=center, inner xsep=8pt, inner ysep=4pt,
+          font=\fontsize{5}{6}\selectfont\bfseries, text=UoEBright]
+      {SPONSOR\\[1pt]LOGO};
+  \end{tikzpicture}%
+}
+
+% \newcommand{\UoELogoWhite}{%
+%   \begin{tikzpicture}[baseline=-0.5ex, inner sep=0pt]
+%     \node[draw=white, line width=0.5pt, rounded corners=2pt,
+%           align=center, inner xsep=5pt, inner ysep=3pt,
+%           font=\fontsize{5}{6}\selectfont\bfseries, text=white]
+%       {UNIVERSITY\\[1pt]OF EXETER};
+%   \end{tikzpicture}%
+% }
+% \newcommand{\UoELogoDark}{%
+%   \begin{tikzpicture}[baseline=-0.5ex, inner sep=0pt]
+%     \node[draw=UoEDark, line width=0.5pt, rounded corners=2pt,
+%           align=center, inner xsep=4pt, inner ysep=2pt,
+%           font=\fontsize{4}{5}\selectfont\bfseries, text=UoEDark]
+%       {UNIVERSITY\\[1pt]OF EXETER};
+%   \end{tikzpicture}%
+% }
+
+%% ═══════════════════════════════════════════════════════════════════════════
+%%  TITLE PAGE
+%% ═══════════════════════════════════════════════════════════════════════════
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    %% Background — Exeter Dark Green
+    \fill[UoEDark]
+      (current page.south west) rectangle (current page.north east);
+    %% Night-green base strip (bottom 26%)
+    \fill[UoENight]
+      (current page.south west)
+      rectangle ([yshift=0.26\paperheight]current page.south east);
+    %% Bright-green rule between strip and main area
+    \draw[UoEBright, line width=1pt]
+      ([yshift=0.26\paperheight]current page.south west)
+      -- ([yshift=0.26\paperheight]current page.south east);
+    %% Bright-green top accent rule
+    \draw[UoEBright, line width=2pt]
+      ([yshift=-0.013\paperheight]current page.north west)
+      -- ([yshift=-0.013\paperheight]current page.north east);
+    %% Logo placeholder — top right
+    \node[anchor=north east, inner sep=10pt]
+      at ([yshift=-3pt]current page.north east)
+      {\UoELogoWhite};
+    %% Sponsor logo — top left
+    \node[anchor=north west, inner sep=10pt]
+      at ([yshift=-3pt]current page.north west)
+      {\SponsorLogo};
+    %% Title
+    \node[anchor=west, text width=0.82\paperwidth, inner sep=0pt,
+          font=\usebeamerfont{title}\bfseries, text=white]
+      at ([xshift=0.08\paperwidth, yshift=0.13\paperheight]current page.west)
+      {\inserttitle};
+    %% Bright-green divider below title
+    \draw[UoEBright, line width=1.5pt]
+      ([xshift=0.08\paperwidth,  yshift=0.025\paperheight]current page.west)
+      -- ([xshift=0.58\paperwidth, yshift=0.025\paperheight]current page.west);
+    %% Subtitle
+    \node[anchor=west, text width=0.80\paperwidth, inner sep=0pt,
+          font=\usebeamerfont{subtitle}, text=UoEBright]
+      at ([xshift=0.08\paperwidth, yshift=-0.055\paperheight]current page.west)
+      {\insertsubtitle};
+    %% Author and date — inside night-green strip
+    \node[anchor=west, inner sep=0pt,
+          font=\small, text=white]
+      at ([xshift=0.08\paperwidth, yshift=0.155\paperheight]current page.south west)
+      {\insertauthor\quad\textcolor{UoEBright}{|}\quad\insertdate};
+    %% Institute — bottom of night-green strip
+    \node[anchor=south west, inner sep=10pt,
+          font=\footnotesize, text=UoEGrey]
+      at (current page.south west)
+      {\insertinstitute};
+  \end{tikzpicture}%
+}
+
+%% ═══════════════════════════════════════════════════════════════════════════
+%%  FRAME TITLE  (content slides)
+%% ═══════════════════════════════════════════════════════════════════════════
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \hbox{%
+    %% Title text — left 86%
+    \begin{beamercolorbox}[%
+        wd=0.86\paperwidth,
+        ht=2.6ex, dp=1.2ex,
+        leftskip=0.07\paperwidth]{frametitle}%
+      \usebeamerfont{frametitle}\insertframetitle%
+      \ifx\insertframesubtitle\@empty\else
+        \hspace{0.8em}\textcolor{UoEBright!70!white}{\footnotesize|}\hspace{0.4em}%
+        \textcolor{white!60!UoEDark}{\footnotesize\insertframesubtitle}%
+      \fi
+    \end{beamercolorbox}%
+    %% Logo placeholder — right 14%
+    %%  To show logo on every slide, replace \UoELogoDark below with
+    %%  \includegraphics[height=0.55cm]{uoe_logo_dark_green}
+    \hspace{-0.4cm}
+    \begin{beamercolorbox}[%
+        wd=0.14\paperwidth,
+        ht=2.6ex, dp=1.2ex,
+        rightskip=0pt,
+        right]{frametitle}%
+      \raisebox{-0.8ex}{\UoELogoSmall}%
+    \end{beamercolorbox}%
+  }%
+  %% Bright-green rule beneath title bar
+  {\color{UoEBright}\hrule height 1pt}%
+  \vspace{0.5ex}%
+}
+\makeatother
+
+%% ═══════════════════════════════════════════════════════════════════════════
+%%  FOOTER
+%% ═══════════════════════════════════════════════════════════════════════════
+\setbeamertemplate{footline}{%
+  {\color{UoEGrey!30!white}\hrule height 0.4pt}%
+  \vspace{2pt}%
+  \hspace{0.07\paperwidth}%
+  {\fontsize{6}{6}\selectfont\color{UoEGrey}%
+    \insertshortauthor
+    \hfill
+    \insertshorttitle
+    \hfill
+    \insertframenumber\,/\,\inserttotalframenumber%
+  }\hspace{0.04\paperwidth}%
+  \vspace{3pt}%
+}
+
+%% ═══════════════════════════════════════════════════════════════════════════
+%%  SECTION TRANSITION SLIDE
+%%  Auto-inserted before each \section{}
+%% ═══════════════════════════════════════════════════════════════════════════
+\AtBeginSection[]{%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      %% Background
+      \fill[UoEDark]
+        (current page.south west) rectangle (current page.north east);
+      %% Top accent
+      \draw[UoEBright, line width=2pt]
+        ([yshift=-0.013\paperheight]current page.north west)
+        -- ([yshift=-0.013\paperheight]current page.north east);
+      %% Vertical bright-green bar (left accent)
+      \fill[UoEBright]
+        ([xshift=0.064\paperwidth, yshift=0.22\paperheight]current page.south west)
+        rectangle
+        ([xshift=0.070\paperwidth, yshift=0.78\paperheight]current page.south west);
+      %% Large section number — ghost text
+      \node[anchor=north west, inner sep=0pt,
+            font=\fontsize{40}{40}\selectfont\bfseries,
+            text=UoEDeep!55!UoEDark]
+        at ([xshift=0.09\paperwidth, yshift=-0.17\paperheight]current page.north west)
+        {\thesection};
+      %% Section name
+      \node[anchor=west, text width=0.78\paperwidth, inner sep=0pt,
+            font=\Large\bfseries, text=white]
+        at ([xshift=0.115\paperwidth, yshift=0.06\paperheight]current page.west)
+        {\insertsectionhead};
+      %% Logo — bottom left
+      \node[anchor=south west, inner sep=10pt]
+        at (current page.south west) {\UoELogoWhite};
+    \end{tikzpicture}%
+  \end{frame}%
+}
+
+%% ═══════════════════════════════════════════════════════════════════════════
+%%  TABLE OF CONTENTS style
+%% ═══════════════════════════════════════════════════════════════════════════
+\setbeamertemplate{section in toc}{%
+  \textcolor{UoEDeep}{\inserttocsectionnumber.}\hspace{0.5em}%
+  \textcolor{UoEDark}{\inserttocsection}%
+}
+\setbeamertemplate{subsection in toc}{%
+  \hspace{1.5em}\textcolor{UoEGrey}{\small\inserttocsubsection}\par
+}
